@@ -228,8 +228,8 @@ evince outpy/test_out/testb_tr.pdf outpy/test_out/testb_rv.pdf
 
 You will see some nice plots that look like this
 
-[[https://github.com/oscaribv/pyaneti/src/images/testb_tr.png|alt=testb_tr]]
-[[https://github.com/oscaribv/pyaneti/src/images/testb_rv.png|alt=testb_tr]]
+[[https://github.com/oscaribv/pyaneti/blob/master/src/images/testb_tr.png|alt=testb_tr]]
+[[https://github.com/oscaribv/pyaneti/blob/master/src/images/testb_rv.png|alt=testb_rv]]
 
 Let me explain you briefly what this test fit was about:
 > If you were an advanced alien civilization with really high technology, and "lucky" enough to see an Earth-like planet crossing in front of a Sun-like star, **this is how the Earth would look like to you**.
