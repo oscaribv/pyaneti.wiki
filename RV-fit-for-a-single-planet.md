@@ -1,6 +1,5 @@
-# RV fit for a single planet
 
-### One spectrograph circular orbit
+### Circular orbit, one spectrograph
 
 One of the simplest cases to model consist of a planet detected in RV data with a single spectrograph. 
 For the example case we will model the RV data of 51 Peg to infer the parameters of [51 Peg b](https://www.nature.com/articles/378355a0), the first exoplanet detected around a Sun-like star. 
@@ -113,7 +112,7 @@ The pyaneti execution will start and it should run fast in your laptop. Once the
 
 How do your fitted parameters compare with the original values reported in the first 51 Peg b [paper](https://www.nature.com/articles/378355a0)?
 
-### Multi-instrument and circular orbit
+### Multi-spectrographs case
 
 Given that 51 Peg host a famous exoplanet, it has been observed with more than one spectrograph. Fortunately, pyaneti can deal with this kind of data sets by changing only two lines in our previous input file. If you look inside the `51pegbrvkms.dat`  file, you may notice that there is more than one spectrograph. The available spectrographs are: ELODIE, Lick6, Lick8, Lick13, HIRES and HARPS.
 
