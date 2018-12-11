@@ -1,7 +1,7 @@
 * [Home](https://github.com/oscaribv/pyaneti/wiki/home)
 * [Start to use pyaneti now!](https://github.com/oscaribv/pyaneti/wiki/Start-to-use-pyaneti-now!)
 * [Examples](https://github.com/oscaribv/pyaneti/wiki/Examples)
-  * [RV fit for a single planet](https://github.com/oscaribv/pyaneti/wiki/Examples%3RV-fit-for-a-single-planet)
+  * [RV fit for a single planet](https://github.com/oscaribv/pyaneti/wiki/Examples:RV-fit-for-a-single-planet)
 * Theory
   * [Bayesian analysis](https://github.com/oscaribv/pyaneti/wiki/Bayesian-analysis)
   * [Markov chan Monte Carlo (MCMC)](https://github.com/oscaribv/pyaneti/wiki/Markov-chain-Monte-Carlo-(MCMC))
