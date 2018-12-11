@@ -23,7 +23,9 @@ The term *z<sup>N-1</sup>* ensures detailed balance ( for more details see [Good
 
 where *U* is a random number between *[0,1]*. After a number *N* of iterations and *L* chains, we will have *N \times L* samples for each parameter from which we can create posterior distributions. Below you can see a general overview of the evolution of the ensemble
 
-<iframe src="https://giphy.com/embed/3o7aDdWmAPNm6B5X6U" width="480" height="319" frameBorder="0" class="giphy-embed" allowFullScreen></iframe><p><a href="https://giphy.com/gifs/physics-chain-walkers-3o7aDdWmAPNm6B5X6U">via GIPHY</a></p>
+<p align="center">
+  <img width = "500" src="https://media.giphy.com/media/3o7aDdWmAPNm6B5X6U/giphy.gif"/>
+</p>
 
 The following Figure shows an example of the evolution of six chains of the ensemble sampler algorithm. The chains started at a different point in the parameter space. After a finite number of iterations (in this case a few hundreds), the chains converges to a stable region of the parameter space. Details on how we create marginal posterior distributions from chain's samples are provided below. Another advantage of this approach is that, since each Markov chain evolves independently, this algorithm can be parallelized (see [Foreman-Mackey et al., 2013](http://iopscience.iop.org/article/10.1086/670067)).
 
