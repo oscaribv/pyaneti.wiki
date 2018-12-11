@@ -1,1 +1,1 @@
-Pyaneti code
+[[https://github.com/oscaribv/pyaneti/blob/master/src/images/logo_pyaneti.png|alt=pyaneti_logo]]
