@@ -6,3 +6,5 @@
   * [Bayesian analysis](https://github.com/oscaribv/pyaneti/wiki/Bayesian-analysis)
   * [Markov chan Monte Carlo (MCMC)](https://github.com/oscaribv/pyaneti/wiki/Markov-chain-Monte-Carlo-(MCMC))
   * [Ensemble sampler algorithm](https://github.com/oscaribv/pyaneti/wiki/Ensemble-sampler-algorithm)
+* Others:
+  * [Science with pyaneti](https://github.com/oscaribv/pyaneti/wiki/Others:-Science-with-pyaneti)
