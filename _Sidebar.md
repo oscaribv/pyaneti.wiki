@@ -1,5 +1,6 @@
 * [Home](https://github.com/oscaribv/pyaneti/wiki/home)
 * [Start to use pyaneti now!](https://github.com/oscaribv/pyaneti/wiki/Start-to-use-pyaneti-now!)
+* [Output files](https://github.com/oscaribv/pyaneti/wiki/Output-files)
 * Examples
   * [RV fit for a single planet](https://github.com/oscaribv/pyaneti/wiki/Examples:%20RV-fit-for-a-single-planet)
 * Theory
