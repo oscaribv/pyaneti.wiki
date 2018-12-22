@@ -25,7 +25,7 @@ Note how you have to create RV data files for pyaneti. First column corresponds 
 ...
 ```
 
-The next step is to create the input file to run pyaneti. This file has to include information about the spectrograph labe in the RV data file, MCMC controls, units to use, kind of priors, prior limits, etc. The input file that you should use must look like this
+The next step is to create the input file to run pyaneti. This file has to include information about the spectrograph label in the RV data file, MCMC controls, units to use, kind of priors, prior limits, etc. The input file that you should use must look like this
 
 
 ```py
@@ -34,7 +34,7 @@ The next step is to create the input file to run pyaneti. This file has to inclu
 
 #This contains the instrument name included in the fourth column of the RV data file
 telescopes = ['ELODIE']
-#This corresponds to the label that you want to put to each instument
+#This corresponds to the label that you want to put to each instrument
 telescopes_labels = ['ELODIE Spectrograph']
 
 #RV data file
@@ -114,7 +114,7 @@ How do your fitted parameters compare with the original values reported in the f
 
 ### Multi-spectrographs case
 
-Given that 51 Peg host a famous exoplanet, it has been observed with more than one spectrograph. Fortunately, pyaneti can deal with this kind of data sets by changing only two lines in our previous input file. If you look inside the `51pegbrvkms.dat`  file, you may notice that there is more than one spectrograph. The available spectrographs are: ELODIE, Lick6, Lick8, Lick13, HIRES and HARPS.
+Given that 51 Peg host a famous exoplanet, it has been observed with more than one spectrograph. Fortunately, pyaneti can deal with this kind of data sets by changing only two lines in our previous input file. If you look inside the `51pegbrvkms.dat`  file, you may notice that there is more than one spectrograph. The available spectrographs are ELODIE, Lick6, Lick8, Lick13, HIRES, and HARPS.
 
 Now re-open the input file for 51 Peg and change the `telescopes` and `telescopes_labels` to
 
@@ -129,7 +129,7 @@ telescopes_labels = ['ELODIE','Lick6','Lick8','Lick13','HIRES','HARPS']
 ...
 ```
 
-What about the priors for each offset? In this case you do not need to specify the priors for each spectrograph. Pyaneti creates an authomatic prior for each offset (only if the variable `fit_v0` is set to `'u'`). Now just re-run pyaneti and it will fit an offset for each different instrument.
+What about the priors for each offset? In this case, you do not need to specify the priors for each spectrograph. Pyaneti creates an automatic prior for each offset (only if the variable `fit_v0` is set to `'u'`). Now just re-run pyaneti and it will fit an offset for each different instrument.
 
 Now your RV curve should look like this:
 
