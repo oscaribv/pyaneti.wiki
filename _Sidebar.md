@@ -1,7 +1,8 @@
 * [Home](https://github.com/oscaribv/pyaneti/wiki/home)
 * [Start to use pyaneti now!](https://github.com/oscaribv/pyaneti/wiki/Start-to-use-pyaneti-now!)
-* [Parametrizations](https://github.com/oscaribv/pyaneti/wiki/Parametrizations)
+* [The input_fit.py file](https://github.com/oscaribv/pyaneti/wiki/The-input_fit.py-file)
 * [Output files](https://github.com/oscaribv/pyaneti/wiki/Output-files)
+* [Parametrizations](https://github.com/oscaribv/pyaneti/wiki/Parametrizations)
 * Examples
   * [RV fit for a single planet (51 Peg b)](https://github.com/oscaribv/pyaneti/wiki/Examples:%20RV-fit-for-a-single-planet)
   * [Transit fit fora single planet (Pi Men c)](https://github.com/oscaribv/pyaneti/wiki/Examples:-Transit-fit-for-a-single-planet)
