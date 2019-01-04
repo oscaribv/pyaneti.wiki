@@ -126,6 +126,15 @@ If you used the `textra` variable in your input file, the time stamps of `star_n
 
 # `star_tango_input.py`
 
+The file `star_tango_input.py` contains an input file that you can use to animate your transits with [`tango`](https://github.com/oscaribv/tango).
+
+You only need to copy the `star_tango_input.py` as an `input.py` inside a target directory inside `tango` together with the light curve file corresponding to a given system. 
+
+__Note:__ 
+* The `star_tango_input.py` assumes that you will animate the `star_new_lc.dat` file. If you desire to animate another light curve for a given system, you need to change the `lcname` parameter in the input file.
+* For more details on how to use `tango` click [here](https://github.com/oscaribv/tang).
+* This file is not created if you do not fit transits.
+
 # `star_init.dat`
 
 # star[b..]_rv.pdf and star[b..]_rv.png
