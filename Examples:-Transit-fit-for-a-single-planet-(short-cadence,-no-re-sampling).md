@@ -1,5 +1,7 @@
 ## Pi Men c: single transiting planet, circular orbit, no re-sampling
 
+###### Note: This example shows you how to fit a single transiting planet for data taken in short cadence mode (i.e. short integration time). If you are dealing with long cadence data (e.g. _Kepler_/_K2_ data), you need to resample the model. Check [here](https://github.com/oscaribv/pyaneti/wiki/Examples:-Transit-fit-for-a-single-planet-(long-cadence,-re-sampling)) the correspoding example.
+
 The simplest transiting planet model consists of a single planet, where the data was observed as short cadence (i.e., short integration time). In this example, we will model the light curve data of Pi Mensae (HD 39091) to estimate the transit parameters of Pi Mensae c ([Gandolfi et al., 2018](https://arxiv.org/abs/1809.07573), [Huang et al., 2018](http://iopscience.iop.org/article/10.3847/2041-8213/aaef91/meta)). 
 
 First, let us make a directory to create our setup. If you have pyaneti installed, you only need to create a target directory in the `inpy` directory. If you are inside the pyaneti main directory, you only need to type 
@@ -118,11 +120,18 @@ The pyaneti execution will start and it should run in minutes in your laptop. On
 
 How do your fitted parameters compare with the values reported in [Gandolfi et al., 2018](https://arxiv.org/abs/1809.07573)?
 
+## Your own fit
 
-## Dealing with long-cadence data, K2-XXX
+The main parameters you should change from the example file to perform a fit to your own transit data are system dependents. They are
+
+* Priors on Time of minimum conjunction (`min_T0,max_T0`)
+* Priors on Period (`min_P,max_P`)
+* priors on Limb Darkening Coefficients
+* Name of your light curve file (`fname_tr`)
+* Stellar parameters (They do not affect the MCMC run, but the physical parameter estimations)
 
 
-### Things to consider when doing your own transit fit:
+## Things to consider when doing your own transit fit:
 
 * Be sure that your input light curve is normalized to one.
 * How are you dealing with the limb darkening coefficients? (priors: uniform or Gaussian).
