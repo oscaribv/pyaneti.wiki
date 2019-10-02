@@ -6,7 +6,7 @@
 * [Parametrizations](https://github.com/oscaribv/pyaneti/wiki/Parametrizations)
 * Examples
   * [RV fit for a single planet](https://github.com/oscaribv/pyaneti/wiki/Examples:%20RV-fit-for-a-single-planet)
-  * [Transit fit fora single planet](https://github.com/oscaribv/pyaneti/wiki/Examples:-Transit-fit-for-a-single-planet))
+  * [Transit fit fora single planet](https://github.com/oscaribv/pyaneti/wiki/Examples:-Transit-fit-for-a-single-planet)
 * Theory
   * [Bayesian analysis](https://github.com/oscaribv/pyaneti/wiki/Bayesian-analysis)
   * [Markov chan Monte Carlo (MCMC)](https://github.com/oscaribv/pyaneti/wiki/Markov-chain-Monte-Carlo-(MCMC))
