@@ -1,5 +1,6 @@
 * [Home](https://github.com/oscaribv/pyaneti/wiki/home)
 * [Start to use pyaneti now!](https://github.com/oscaribv/pyaneti/wiki/Start-to-use-pyaneti-now!)
+* [Parallel run](https://github.com/oscaribv/pyaneti/wiki/Parallel-run)
 * [The input_fit.py file](https://github.com/oscaribv/pyaneti/wiki/The-input_fit.py-file)
 * [Output files](https://github.com/oscaribv/pyaneti/wiki/Output-files)
 * [Parametrizations](https://github.com/oscaribv/pyaneti/wiki/Parametrizations)
