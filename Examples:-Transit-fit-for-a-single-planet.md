@@ -1,6 +1,6 @@
 ## Pi Men c: single transiting planet, no re-sampling
 
-###### Note: This example shows you how to fit a single transiting planet for data taken in short cadence mode (i.e. short integration time). If you are dealing with long cadence data (e.g. _Kepler_/_K2_ data), you need to resample the model. Check [here](https://github.com/oscaribv/pyaneti/wiki/Examples:-Transit-fit-for-a-single-planet-(long-cadence,-re-sampling)) the corresponding example.
+###### Note: This example shows you how to fit a single transiting planet for data taken in short cadence mode (i.e. short integration time). If you are dealing with long cadence data (e.g. _Kepler_/_K2_ data), you need to resample the model. Check [here](https://github.com/oscaribv/pyaneti/wiki/Examples:-Transit-fit-for-a-single-planet#k2-98b-single-transiting-planet-model-resampling) the corresponding example.
 
 The simplest transiting planet model consists of a single planet, where the data was observed as short cadence (i.e., short integration time). In this example, we will model the light curve data of Pi Mensae (HD 39091) to estimate the transit parameters of Pi Mensae c ([Gandolfi et al., 2018](https://arxiv.org/abs/1809.07573), [Huang et al., 2018](http://iopscience.iop.org/article/10.3847/2041-8213/aaef91/meta)). 
 
@@ -10,9 +10,9 @@ First, let us make a directory to create our setup. If you have pyaneti installe
 mkdir inpy/pimen
 ```
 
-Now it is time to fill `pimen` directory with data and an input file. We will use the data used in [Gandolfi et al., 2018](https://arxiv.org/abs/1809.07573). For details on how this data was obtained, we refer to that paper. You can download such data in this [link](https://github.com/oscaribv/pyaneti/blob/master/datasets/pimen_lc_tess.dat).
+Now it is time to fill `pimen` directory with data and an input file. We will use the data used in [Gandolfi et al., 2018](https://arxiv.org/abs/1809.07573). For details on how this data was obtained, we refer to that paper. You can download such data in this [link](https://github.com/oscaribv/oscaribv.github.io/blob/master/datasets/pimen_lc_tess.dat).
 
-Note how you have to create light curve data files for pyaneti. The first column corresponds to time (in days), the second column to the flux (the flux has to be normalized to 1), and the third column to the error of each measurement. A light curve file should look like this:
+Note how you have to create light curve data files for `pyaneti`. The first column corresponds to time (in days), the second column to the flux (the flux has to be normalized to 1), and the third column to the error of each measurement. A light curve file should look like this:
 
 ```
 #---------------- --------     ------
@@ -26,7 +26,7 @@ Note how you have to create light curve data files for pyaneti. The first column
 ...
 ```
 
-The next step is to create the input file to run pyaneti. This file has to include information about the light curve data file, MCMC controls, units to use, kind of priors, prior limits, etc. The input file that you should use must look like this
+The next step is to create the input file to run `pyaneti`. This file has to include information about the light curve data file, MCMC controls, units to use, kind of priors, prior limits, etc. The input file that you should use must look like this
 
 ```py
 #Input file for Pi Men c
@@ -120,15 +120,15 @@ How do your fitted parameters compare with the values reported by [Gandolfi et a
 
 ## K2-98b: single transiting planet, model resampling
 
-The last example corresponds to the simplest transiting planet model for a single planet. However, If you are dealing with long cadence data (e.g. _Kepler_/_K2_ data), you need to resample the model. This can be done easily with `pyaneti` by adding some extra lines in the input file. In this example, we will model the transits of K2-98b ([Barragán et al., 2016](https://iopscience.iop.org/article/10.3847/0004-6256/152/6/193).
+The last example corresponds to the simplest transiting planet model for a single planet. However, If you are dealing with long cadence data (e.g. _Kepler_/_K2_ data), you need to resample the model. This can be done easily with `pyaneti` by adding some extra lines in the input file. In this example, we will model the transits of K2-98b ([Barragán et al., 2016](https://iopscience.iop.org/article/10.3847/0004-6256/152/6/193)).
 
-First, let us make a directory to create our setup. If you have pyaneti installed, you only need to create a target directory in the `inpy` directory. If you are inside the pyaneti main directory, you only need to type 
+First, let us make a directory to create our setup. If you have `pyaneti` installed, you only need to create a target directory in the `inpy` directory. If you are inside the `pyaneti` main directory, you only need to type 
 
 ```
-mkdir inpy/K2-100
+mkdir inpy/K2-98
 ```
 
-Now it is time to fill `K2-100` directory with data and an input file. We will use the data used in [Barragán et al., 2016](https://iopscience.iop.org/article/10.3847/0004-6256/152/6/193). For details on how this data was obtained, we refer to that paper. You can download such data in this [link](https://github.com/oscaribv/pyaneti/blob/master/datasets/pimen_lc_tess.dat).
+Now it is time to fill `K2-98` directory with data and an input file. We will use the data used in [Barragán et al., 2016](https://iopscience.iop.org/article/10.3847/0004-6256/152/6/193). For details on how this data was obtained, we refer to that paper. You can download such data in this [link](https://github.com/oscaribv/oscaribv.github.io/blob/master/datasets/K2-98-K2-flattened.dat).
 
 Note how you have to create light curve data files for `pyaneti`. The first column corresponds to time (in days), the second column to the flux (the flux has to be normalized to 1), and the third column to the error of each measurement. A light curve file should look like this:
 
@@ -231,7 +231,7 @@ max_q1  = 0.10 #Standard deviation
 min_q2  = 0.26 #Mean
 max_q2  = 0.10 #Standard deviation
 
-#End of input file for K2-98b
+#End of the input file for K2-98b
 ```
 **Note:** you can see that this file looks similar to the Pi Men c example, but with some extra lines where you have to specify the data cadence and the number of steps to perform the integration.
 
@@ -243,7 +243,7 @@ If you copy the input file example in the file `inpy/K2-98/input_file.py`, you a
 
 The pyaneti execution will start and it should run in minutes in your laptop. Once the run finishes, open the `outpy/K2-98_out/K2-98b_tr.pdf` file. Does it look like this plot? If yes, congratulations, you have modelled K2-98b! 
 
-[[https://oscaribv.github.io/images/pyaneti/K2-98b_tr.png|alt=k298b]]
+[[https://github.com/oscaribv/oscaribv.github.io/blob/master/images/pyaneti/K2-98b_tr.png|alt=k298b]]
 
 How do your fitted parameters compare with the values reported in [Barragán et al., 2016](https://iopscience.iop.org/article/10.3847/0004-6256/152/6/193)?
 
@@ -261,4 +261,4 @@ The main parameters you should change from the example file to perform a fit to 
 
 * Be sure that your input light curve is normalized to one.
 * How are you dealing with the limb darkening coefficients? (priors: uniform or Gaussian, [do not fix them!](https://www.aanda.org/articles/aa/abs/2013/01/aa19888-12/aa19888-12.html)).
-* Are you dealing with long-cadence data?
+* Are you dealing with [long-cadence data](https://github.com/oscaribv/pyaneti/wiki/Examples:-Transit-fit-for-a-single-planet#k2-98b-single-transiting-planet-model-resampling)?
