@@ -1,6 +1,6 @@
 ## Pi Men c: single transiting planet, circular orbit, no re-sampling
 
-###### Note: This example shows you how to fit a single transiting planet for data taken in short cadence mode (i.e. short integration time). If you are dealing with long cadence data (e.g. _Kepler_/_K2_ data), you need to resample the model. Check [here](https://github.com/oscaribv/pyaneti/wiki/Examples:-Transit-fit-for-a-single-planet-(long-cadence,-re-sampling)) the correspoding example.
+###### Note: This example shows you how to fit a single transiting planet for data taken in short cadence mode (i.e. short integration time). If you are dealing with long cadence data (e.g. _Kepler_/_K2_ data), you need to resample the model. Check [here](https://github.com/oscaribv/pyaneti/wiki/Examples:-Transit-fit-for-a-single-planet-(long-cadence,-re-sampling)) the corresponding example.
 
 The simplest transiting planet model consists of a single planet, where the data was observed as short cadence (i.e., short integration time). In this example, we will model the light curve data of Pi Mensae (HD 39091) to estimate the transit parameters of Pi Mensae c ([Gandolfi et al., 2018](https://arxiv.org/abs/1809.07573), [Huang et al., 2018](http://iopscience.iop.org/article/10.3847/2041-8213/aaef91/meta)). 
 
@@ -12,7 +12,7 @@ mkdir inpy/pimen
 
 Now it is time to fill `pimen` directory with data and an input file. We will use the data used in [Gandolfi et al., 2018](https://arxiv.org/abs/1809.07573). For details on how this data was obtained, we refer to that paper. You can download such data in this [link](https://github.com/oscaribv/pyaneti/blob/master/datasets/pimen_lc_tess.dat).
 
-Note how you have to create light curve data files for pyaneti. The first column corresponds to time (in days), second column to the flux (the flux has to be normalized to 1), and the third column to the error of each measurement. A light curve file should look like this:
+Note how you have to create light curve data files for pyaneti. The first column corresponds to time (in days), the second column to the flux (the flux has to be normalized to 1), and the third column to the error of each measurement. A light curve file should look like this:
 
 ```
 #---------------- --------     ------
@@ -103,7 +103,7 @@ max_q1  = 0.10 #Standard deviation
 min_q2  = 0.25 #Mean
 max_q2  = 0.10 #Standard deviation
 
-#End of input file for Pi Men c  
+#End of the input file for Pi Men c  
 ```
 
 **Note:** you can use this input file for any transit fit, but be aware of changing the prior ranges, especially for *T0* and *P*, which are different for each system.
@@ -135,7 +135,7 @@ The main parameters you should change from the example file to perform a fit to 
 
 * Be sure that your input light curve is normalized to one.
 * How are you dealing with the limb darkening coefficients? (priors: uniform or Gaussian).
-* Do you need re-sampling of the model?
+* Are you dealing with long-cadence data?
 
 
 
