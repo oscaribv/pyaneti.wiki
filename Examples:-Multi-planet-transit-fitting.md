@@ -183,3 +183,22 @@ The main parameters you should change from the example file to perform a fit to 
 * Are you dealing with [long-cadence data](https://github.com/oscaribv/pyaneti/wiki/Examples:-Transit-fit-for-a-single-planet#k2-98b-single-transiting-planet-model-resampling)?
 
 ## Challenge
+
+TRAPPIST-1 is small star hosting [7 transiting planets](http://www.nature.com/articles/nature21360). This has been one of the most exciting exoplanet discoveries in the last years.   
+
+In this [link](https://raw.githubusercontent.com/oscaribv/oscaribv.github.io/master/datasets/trappist-1-K2.dat), you can find the _K2_ short-cadence data of EPIC 246199087 (also known as TRAPPIST-1). A great analysis of TRAPPIST-1's _K2_ data is presented in [Luger et al., 2017](http://www.nature.com/articles/s41550-017-0129). Can you create an input file to fit all the planets in the system?
+
+Here you can see the `pyaneti` fit for the seven planets.
+
+<center>
+<img src="https://github.com/oscaribv/oscaribv.github.io/blob/master/images/pyaneti/trappist-1b_tr.png" alt="trappist-1b" width="300"/>
+<img src="https://github.com/oscaribv/oscaribv.github.io/blob/master/images/pyaneti/trappist-1c_tr.png" alt="trappist-1c" width="300"/>
+<img src="https://github.com/oscaribv/oscaribv.github.io/blob/master/images/pyaneti/trappist-1d_tr.png" alt="trappist-1d" width="300"/>
+<img src="https://github.com/oscaribv/oscaribv.github.io/blob/master/images/pyaneti/trappist-1e_tr.png" alt="trappist-1e" width="300"/>
+<img src="https://github.com/oscaribv/oscaribv.github.io/blob/master/images/pyaneti/trappist-1f_tr.png" alt="trappist-1f" width="300"/>
+<img src="https://github.com/oscaribv/oscaribv.github.io/blob/master/images/pyaneti/trappist-1g_tr.png" alt="trappist-1g" width="300"/>
+<img src="https://github.com/oscaribv/oscaribv.github.io/blob/master/images/pyaneti/trappist-1h_tr.png" alt="trappist-1h" width="300"/>
+</center>
+
+
+
