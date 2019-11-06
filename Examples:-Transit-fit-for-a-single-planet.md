@@ -120,7 +120,7 @@ How do your fitted parameters compare with the values reported by [Gandolfi et a
 
 ## K2-98b: single transiting planet, model resampling
 
-The last example corresponds to the simplest transiting planet model for a single planet. However, If you are dealing with long cadence data (e.g. _Kepler_/_K2_ data), you need to resample the model. This can be done easily with `pyaneti` by adding some extra lines in the input file. In this example, we will model the transits of K2-98b ([Barragán et al., 2016](https://iopscience.iop.org/article/10.3847/0004-6256/152/6/193)).
+The last example corresponds to the simplest transiting planet model for a single planet. However, If you are dealing with long cadence data (e.g. _Kepler_/_K2_ data), you need to resample the model (see [Kipping, 2010](https://academic.oup.com/mnras/article/408/3/1758/1075347)). This can be done easily with `pyaneti` by adding some extra lines in the input file. In this example, we will model the transits of K2-98b ([Barragán et al., 2016](https://iopscience.iop.org/article/10.3847/0004-6256/152/6/193)).
 
 First, let us make a directory to create our setup. If you have `pyaneti` installed, you only need to create a target directory in the `inpy` directory. If you are inside the `pyaneti` main directory, you only need to type 
 
