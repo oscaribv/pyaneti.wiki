@@ -9,7 +9,7 @@ First, let us make a directory to create our setup. If you have pyaneti installe
 mkdir inpy/51Peg
 ```
 
-The next step is to get the RV data. Birkby et al., 2017 compiled the RV measurements of 51 Peg and you can find it [here](http://vizier.u-strasbg.fr/viz-bin/VizieR-3?-source=J/AJ/153/138/table1&-out.max=50&-out.form=HTML%20Table&-out.add=_r&-out.add=_RAJ,_DEJ&-sort=_r&-oc.form=sexa). That data file include data taken with the spectrograph ELODIE. Some of this data are part of the famous paper of 1995. You can find the data set that we will use [here](https://github.com/oscaribv/pyaneti/blob/master/datasets/51pegbrvkms.dat). Just download it and put it inside `inpy/51Peg`.
+The next step is to get the RV data. Birkby et al., 2017 compiled the RV measurements of 51 Peg and you can find it [here](http://vizier.u-strasbg.fr/viz-bin/VizieR-3?-source=J/AJ/153/138/table1&-out.max=50&-out.form=HTML%20Table&-out.add=_r&-out.add=_RAJ,_DEJ&-sort=_r&-oc.form=sexa). That data file include data taken with the spectrograph ELODIE. Some of this data are part of the famous paper of 1995. You can find the data set that we will use [here](https://raw.githubusercontent.com/oscaribv/pyaneti/master/datasets/51pegbrvkms.dat). Just download it and put it inside `inpy/51Peg`.
 
 Note how you have to create RV data files for pyaneti. First column corresponds to time (in days), second column to the RV (in km/s), third column to the error of each RV measurement (in km/s) and a fourth column to specify the spectrograph.
 
