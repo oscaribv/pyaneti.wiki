@@ -29,7 +29,7 @@ The next step is to create the input file to run pyaneti. This file has to inclu
 
 ```py
 #Input file for 51 Peg b
-#Created by Oscar Barragán, December 2018.
+#Created by Oscar Barragan, December 2018.
 
 #This contains the instrument name included in the fourth column of the RV data file
 telescopes = ['ELODIE']
