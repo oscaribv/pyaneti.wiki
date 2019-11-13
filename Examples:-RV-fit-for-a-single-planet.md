@@ -99,7 +99,7 @@ max_k = [1.0] #km/s
 ```
 
 If you look the input file again, you will notice that we did not specify priors for the systemic velocity. This is because pyaneti creates priors for this automatically.
-If you copy the input file example in the file `inpy/51Peg/input_file.py`, you are ready to fit the RV data for 51 Peg b. In the main pyaneti directory type
+If you copy the input file example in the file `inpy/51Peg/input_fit.py`, you are ready to fit the RV data for 51 Peg b. In the main pyaneti directory type
 
 ```
 ./pyaneti.py 51Peg
