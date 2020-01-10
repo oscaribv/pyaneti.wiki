@@ -197,8 +197,8 @@ fit_w  = ['f'] #fixing w
 fit_b  = ['u'] #uniform prior for b
 fit_a  = ['u'] #uniform prior for a/R*
 fit_rp = ['u'] #uniform prior for Rp/R* 
-fit_q1 = ['g']   #gaussian prior for q1
-fit_q2 = ['g']   #gaussian prior for q2
+fit_q1 = 'g'   #gaussian prior for q1
+fit_q2 = 'g'   #gaussian prior for q2
  
 #Set the prior ranges
 #priors coming from Barragán et al., (2016)
