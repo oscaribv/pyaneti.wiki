@@ -44,7 +44,8 @@ niter = 500
 nchains = 100
 
 #method to use 'mcmc' sample the posteriors, 'plot' creates the plots using posteriors from a previous run
-method = 'plot'
+method = 'mcmc'
+#method = 'plot'
 
 #lc_data (light curve data) by default is free, so you can define your integration options 
 lc_data = 'free'
