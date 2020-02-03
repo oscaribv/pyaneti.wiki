@@ -107,7 +107,7 @@ If you copy the input file example in the file `inpy/51Peg/input_fit.py`, you ar
 
 The pyaneti execution will start and it should run fast in your laptop. Once the run finishes, open the `outpy/51Peg_out/51Pegb_rv.pdf` file. Does it look like this plot? If yes, congratulations, you have modelled the signal of 51 Peg b. 
 
-[[https://github.com/oscaribv/pyaneti/blob/master/imgs/51Pebg_rv_elodie.png|alt=51_Peg_b_ELODIE]]
+[[https://github.com/oscaribv/oscaribv.github.io/blob/master/images/pyaneti/51Pebg_rv_elodie.png|alt=51_Peg_b_ELODIE]]
 
 How do your fitted parameters compare with the original values reported in the first 51 Peg b [paper](https://www.nature.com/articles/378355a0)?
 
@@ -132,7 +132,7 @@ What about the priors for each offset? In this case, you do not need to specify 
 
 Now your RV curve should look like this:
 
-[[https://github.com/oscaribv/pyaneti/blob/master/imgs/51Pebg_rv_all.png|alt=51_Peg_b_all]]
+[[https://github.com/oscaribv/oscaribv.github.io/blob/master/images/pyaneti/51Pebg_rv_all.png|alt=51_Peg_b_all]]
 
 where each symbol/color correspond to a different instrument.
 
