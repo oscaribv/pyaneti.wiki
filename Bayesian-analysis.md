@@ -54,7 +54,7 @@ A Gaussian prior of a given parameter &phi;<sub>i</sub> with median *a* and stan
 The following figure shows how priors can affect the final posterior distribution for a fixed likelihood. For instance, the upper and lower limits of a flat prior may truncate or exclude the maximum of the likelihood function. The influence of a Gaussian prior on the posterior distribution depends on the prior's center and 
 width, as well as on the number of data points (e.g., Gelman et al., 2004).
 
-[[https://github.com/oscaribv/pyaneti/blob/master/imgs/likelihood.png|alt=51_Peg_b_ELODIE]]
+[[https://github.com/oscaribv/oscaribv.github.io/blob/master/images/pyaneti/likelihood.png|alt=51_Peg_b_ELODIE]]
 
 Posterior distributions (solid red line) for a fixed likelihood (blue dashed lines) and different priors (green dot-dashed lines). All quantities have been normalized for comparison purpose. *Upper left:* Uniform prior with limits [-3,3]. *Upper right:* Uniform prior with limits [-3,0]. *Lower left:* Gaussian prior with mean 1.5 and standard deviation 1.5. *Lower right:* Gaussian prior with mean 1.5 and standard deviation 0.3. 
 
