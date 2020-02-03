@@ -10,7 +10,7 @@ First, let us make a directory to create our setup. If you have pyaneti installe
 mkdir inpy/pimen
 ```
 
-Now it is time to fill `pimen` directory with data and an input file. We will use the data used in [Gandolfi et al., 2018](https://arxiv.org/abs/1809.07573). For details on how this data was obtained, we refer to that paper. You can download such data in this [link](https://github.com/oscaribv/oscaribv.github.io/blob/master/datasets/pimen_lc_tess.dat).
+Now it is time to fill `pimen` directory with data and an input file. We will use the data used in [Gandolfi et al., 2018](https://arxiv.org/abs/1809.07573). For details on how this data was obtained, we refer to that paper. You can download such data in this [link](https://raw.githubusercontent.com/oscaribv/oscaribv.github.io/master/datasets/pimen_lc_tess.dat).
 
 Note how you have to create light curve data files for `pyaneti`. The first column corresponds to time (in days), the second column to the flux (the flux has to be normalized to 1), and the third column to the error of each measurement. A light curve file should look like this:
 
@@ -128,7 +128,7 @@ First, let us make a directory to create our setup. If you have `pyaneti` instal
 mkdir inpy/K2-98
 ```
 
-Now it is time to fill `K2-98` directory with data and an input file. We will use the data used in [Barragán et al., 2016](https://iopscience.iop.org/article/10.3847/0004-6256/152/6/193). For details on how this data was obtained, we refer to that paper. You can download such data in this [link](https://github.com/oscaribv/oscaribv.github.io/blob/master/datasets/K2-98-K2-flattened.dat).
+Now it is time to fill `K2-98` directory with data and an input file. We will use the data used in [Barragán et al., 2016](https://iopscience.iop.org/article/10.3847/0004-6256/152/6/193). For details on how this data was obtained, we refer to that paper. You can download such data in this [link](https://raw.githubusercontent.com/oscaribv/oscaribv.github.io/master/datasets/K2-98-K2-flattened.dat).
 
 Note how you have to create light curve data files for `pyaneti`. The first column corresponds to time (in days), the second column to the flux (the flux has to be normalized to 1), and the third column to the error of each measurement. A light curve file should look like this:
 
