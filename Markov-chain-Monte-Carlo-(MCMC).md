@@ -36,6 +36,6 @@ chain removing the first 1000 iterations. By analyzing the frequency of the stat
 remaining chains, we can estimate the marginal posterior distribution from which we can
 estimate the model parameters.
 
-[[https://github.com/oscaribv/pyaneti/blob/master/imgs/chains.png|alt=chains]]
+[[https://github.com/oscaribv/oscaribv.github.io/blob/master/images/pyaneti/chains.png|alt=chains]]
 
 Example of the evolution of the Metropolis-Hasting algorithm. *Upper panel:* Parameter value for the Markov chain from iteration 0 to 5000 in logarithmic scale. *Lower left panel*: Chain behavior for the last 4000 iterations. *Lower right panel:* Histogram created using the information contained in the last 4000 iterations.
