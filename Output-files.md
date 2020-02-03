@@ -146,7 +146,7 @@ This is an example of a star[b..]_rv file
 __Note__: This file is only created for the planets with fitted [RV signal](https://github.com/oscaribv/pyaneti/wiki/Examples:%20RV-fit-for-a-single-planet).
 
 <p align="center">
-  <img width = "500" src="https://github.com/oscaribv/pyaneti/blob/master/imgs/51Pebg_rv_all.png"/>
+  <img width = "500" src="https://github.com/oscaribv/oscaribv.github.io/blob/master/images/pyaneti/51Pebg_rv_elodie.png"/>
 </p>
 
 
@@ -159,7 +159,7 @@ This file corresponds to the invidual transit signal for each planet b, c, ..., 
 This is an example of a star[b..]_tr file
 
 <p align="center">
-  <img width = "500" src="https://github.com/oscaribv/pyaneti/blob/master/src/images/testb_tr.png"/>
+  <img width = "500" src="https://github.com/oscaribv/oscaribv.github.io/blob/master/images/pyaneti/K2-98b_tr.png"/>
 </p>
 
 __Note__: This file is only created for the planets with fitted transit signal.
@@ -169,17 +169,17 @@ __Note__: This file is only created for the planets with fitted transit signal.
 This file corresponds to a plot of whole light curve data together with the inferred model of all the transiting planets.
 
 <p align="center">
-  <img width = "1500" src="https://github.com/oscaribv/pyaneti/blob/master/imgs/example_lightcurve.png"/>
+  <img width = "1500" src="https://github.com/oscaribv/oscaribv.github.io/blob/master/images/pyaneti/example_lightcurve.png"/>
 </p>
 
 __Note__: This file is created if there is at least one fitted transiting planet.
 
 # star_rv_all.pdf and star_rv_all.png
 
-This file corresponds to a plot of whole RV data set together with the inferred model of all the RV signals. The RV measurements are plotted with the systemic veloctities substracted.
+This file corresponds to a plot of whole RV data set together with the inferred model of all the RV signals. The RV measurements are plotted with the systemic velocities subtracted.
 
 <p align="center">
-  <img width = "1500" src="https://github.com/oscaribv/pyaneti/blob/master/imgs/example_rv_all.png"/>
+  <img width = "1500" src="https://github.com/oscaribv/oscaribv.github.io/blob/master/images/pyaneti/example_rv_all.png"/>
 </p>
 
 
@@ -194,7 +194,7 @@ Blue shaded region corresponds to the [marginal posterior distribution](https://
 This kind of plots of posterior and prior together are useful to analise visually the role of the [priors](https://github.com/oscaribv/pyaneti/wiki/Bayesian-analysis#priors) on the final parameter estimation.
 
 <p align="center">
-  <img width = "1500" src="https://github.com/oscaribv/pyaneti/blob/master/imgs/example_posterior.png"/>
+  <img width = "1500" src="https://github.com/oscaribv/oscaribv.github.io/blob/master/images/pyaneti/example_posterior.png"/>
 </p>
 
 # star_correlations.pdf
@@ -202,7 +202,7 @@ This kind of plots of posterior and prior together are useful to analise visuall
 This file contains correlation plots between fitted parameters (the parameters contained in `star_all_data.dat`). Each square in the file corresponds to the parameter labelled in its bottom. 
 
 <p align="center">
-  <img width = "800" src="https://github.com/oscaribv/pyaneti/blob/master/imgs/example_correlations.png"/>
+  <img width = "800" src="https://github.com/oscaribv/oscaribv.github.io/blob/master/images/pyaneti/example_correlations.png"/>
 </p>
 
 # star_corner.pdf
@@ -210,10 +210,9 @@ This file contains correlation plots between fitted parameters (the parameters c
 This file contains a [corner](https://corner.readthedocs.io/en/latest/) plot of the fitted parameters (the parameters contained in `star_all_data.dat`).
 
 <p align="center">
-  <img width = "800" src="https://github.com/oscaribv/pyaneti/blob/master/imgs/example_corner.png"/>
+  <img width = "800" src="https://github.com/oscaribv/oscaribv.github.io/blob/master/images/pyaneti/example_corner.png"/>
 </p>
 
 
 __Note__: You have to have `corner` package in your machine. This file is created only if you include `is_corner_plot = True` in your input file. This option also cancels `star_posterior.pdf` and `star_Correlations.pdf` plots.
 
-# star_chains.pdf
