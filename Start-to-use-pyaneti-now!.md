@@ -37,7 +37,11 @@ Now compile the code typing ``make``
 make
 ```
 
-If you have all the dependencies installed, the make procces should end without error.
+If you have all the dependencies installed, the make process should end without error.
+
+__You know pyaneti has compiled if there is a *.so file created in your main pyaneti directory (example pyaneti.cpython-36m-x86_64-linux-gnu.so or pyaneti.so)__
+ 
+If you have problems compiling the code, check [this](https://github.com/oscaribv/pyaneti/wiki/compilation_problems).
 
 Now you are ready to run the code for the first time! Just type
 
