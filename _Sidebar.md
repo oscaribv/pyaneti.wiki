@@ -14,3 +14,4 @@
   * [Ensemble sampler algorithm](https://github.com/oscaribv/pyaneti/wiki/Ensemble-sampler-algorithm)
 * Others:
   * [Science with pyaneti](https://github.com/oscaribv/pyaneti/wiki/Others:-Science-with-pyaneti)
+  * [Dealing with compilation problems](https://github.com/oscaribv/pyaneti/wiki/compilation_problems)
