@@ -96,33 +96,29 @@ These commands are really useful when writing papers, thesis, etc.
 
 # `star_all_data.dat`
 
-This is an ASCII file containing the parameter sampling used to create the posterior distributions. Each column corresponds to a different parameter and each line to a different chain at different iterations. The columns are organized as follows:
+This is a CSV file containing the parameter samples used to create the posterior distributions. Each column corresponds to a different parameter and each line to a different chain at different iterations. The columns are organized as follows:
 
 Column number | Parameter
 ------------- | ---------
 1 | Number of saved iteration
-2 | Likelihood for the current line
+2 | log Likelihood for the current line
 3 | Chi^2 for RV data for the current line
 4 | Chi^2 for light curve data for the current line
-5 - 5 + 8 x Nplanets | Planet parameters in the following order T0, P, e, w, a/R*, b, Rp/R*, K
-6 + 8 x Nplanets - 8 + 8 x Nplanets | Limb Darkening coefficients
-9 + 8 x nplanets - 9 + 8 x Nplanets + Ntelescopes | systemic velocities
+
+The rest of the columns contain planet, orbital, and Gaussian Processes parameters. The file contains a header indicating the parameter that each column describes.
 
 __Note__: This file may use a high amount of computer space for multi-planet systems.
 
-## `star_jitter_data.dat`
-## `star_trends_data.dat`
-
 # `star_rv_residuals.dat`
 
-This file contains the residuals of the RV data after extracting the inferred model. This file may be useful to search for extra signal not accounted in the fitted model.
+This file contains the residuals of the RV data after extracting the inferred model. This file may be useful to search for the extra signals not accounted for in the fitted model.
 
 __Note__: This file is not created if you are not fitting RV data. 
 
 # `star_new_lc.dat`
 
 This file contains your light curve input file after a 10-sigma clipping algorithm. 
-If you used the `textra` variable in your input file, the time stamps of `star_new_lc.dat` are the original timestamps of your light curve file + textra.
+If you used the `textra` variable in your input file, the timestamps of `star_new_lc.dat` are the original timestamps of your light curve file + textra.
 
 # `star_tango_input.py`
 
