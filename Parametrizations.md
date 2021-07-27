@@ -111,15 +111,15 @@ Where &rho;<sub>*</sub> is the star's mean density,&rho;<sub>p</sub> the planet'
 
 It is convenient to parametrize a/R <sub>*</sub> with &rho;<sub>*</sub>. If precise stellar parameters have been calculated, it is possible to set tight priors on the stellar density and hence on _a/R<sub>*</sub>_. For a multi-planet system, it is convenient to parameterize the scaled semi-major axis _a<sub>j</sub>/R<sub>*</sub>_ of all planets *j* using the same stellar density. In this way the stellar density is constrained for all planets and Kepler's third law is not violated within planets orbiting the same star.  
 
-pyaneti uses the parametrization &rho;<sub>*</sub><sup>(1/3)</sup> instead of &rho;<sub>*</sub> because _a/R<sub>*</sub>_ and &rho;<sub>*</sub><sup>(1/3)</sup> are linearly related assuming _r_<sub>p</sub><sup>3</sup> ~ 0. 
+pyaneti uses the parametrization &rho;<sub>*</sub>. 
 
 In order to use this parametrization, you need to include in your input file the variable
 
 ```
-is_den_a = True
+sample_stellar_density = True
 ```
 
-This will change the sampling of _a/R*_ to a sampling of &rho;<sub>&#9733;</sub><sup>(1/3)</sup>. The priors on &rho;<sub>&#9733;</sub><sup>(1/3)</sup> are controlled with the same controls of *a*:
+This will change the sampling of _a/R*_ to a sampling of &rho;<sub>&#9733;</sub>. The priors on &rho;<sub>&#9733;</sub> are controlled with the same controls of *a*:
 
 ```
 fit_a = ['u']
@@ -128,8 +128,8 @@ fit_a = ['u']
 to choose the kind of prior, and
 
 ```
-min_a = [0.05] #g^(1/3) cm^-1
-max_a = [10.0] #g^(1/3) cm^-1
+min_a = [0.05] #g cm^(-3)
+max_a = [10.0] #g cm^(-3)
 ```
 
 __Warning__: When you use this parametrizations, be sure that you change the prior ranges. If not, the posterior distribution could be truncated.
