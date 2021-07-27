@@ -1,55 +1,67 @@
-One of the main advantages of the code `pyaneti`, is that you can manipulate all kind of fit configurations with a single python-base file. This file is called `input_fit.py` file and you need to create one for each system that you are fitting. From here, you can manipulate MCMC options, the number of planets to fit, prior ranges, plots color, etc. 
+One of the main advantages of the code `pyaneti`, is that you can manipulate all modelling configurations with a single python-base file. This file is called `input_fit.py` file and you need to create one for each system that you are modelling. From here, you can manipulate MCMC options, the number of planets to model, prior ranges, plots colours, etc. 
 
-The list of parameters that you can manipulate from this file is long. So, if you want to fit a special configuration system, we recommend you first to check the input file examples that are listed at the right panel of this text. You may find the example that fits to your needs.
+The list of parameters that you can manipulate from this file is long. So, if you want to model a special configuration system, we recommend you first to check the input file examples that are listed at the right panel of this text. You may find the example that fits to your needs.
 
 If you want to give a look to all the parameters that can be manipulated in the `input_fit.py`, they are listed below:
 
 #### CONSTANTS
 
 ```py
-#----------------------------------------------------------------
+# ----------------------------------------------------------------
 #                         CONSTANTS
-#----------------------------------------------------------------
-#Solar and planetary constants according to IAU 2015
+# ----------------------------------------------------------------
+# Solar and planetary constants according to IAU 2015
 # http://adsabs.harvard.edu/cgi-bin/bib_query?arXiv:1605.09788
-#Sun
-S_radius_SI    = 6.957e8       	  #m
-S_radius_cgs   = S_radius_SI*1e2  #cm
-S_GM_SI        = 1.3271244e20     #m^3 s^{-1} 
-S_GM_cgs       = S_GM_SI*1e6      #cm^3 s^{-1} 
-G_SI           = 6.67408e-11      #m^3 kg^{-1} s^{-2}
-G_cgs          = G_SI*1e3         #cm^3 g^{-1} s^{-2}
-S_vol_SI       = 4./3.*np.pi*S_radius_SI**3  #m^3 
-S_vol_cgs      = 4./3.*np.pi*S_radius_cgs**3 #cm^3
-S_den_SI       = S_GM_SI/G_SI/S_vol_SI    #kg/m^3
-S_den_cgs      = S_GM_cgs/G_cgs/S_vol_cgs #g/cm^3
-S_Teff         = 5772.0 # K
-#Earth
-E_GM_SI        = 3.986004e14      #m^3 s^{-2}
-E_radius_e_SI  = 6.3781e6         # ecuatorial radius [m]
-E_radius_p_SI  = 6.3568e6         # polar radius [m]
-#Jupiter
-J_GM_SI        = 1.2668653e17     #m^3 s^{-1} 
-J_radius_e_SI  = 7.1492e7         # ecuatorial radius [m]
-J_radius_p_SI  = 6.6854e7         # polar radius [m]
-#Other constants
-AU_SI = 1.4960e11 # m
+# Sun
+S_radius_SI = 6.957e8  # m
+S_radius_cgs = S_radius_SI*1e2  # cm
+S_GM_SI = 1.3271244e20  # m^3 s^{-1}
+S_GM_cgs = S_GM_SI*1e6  # cm^3 s^{-1}
+G_SI = 6.67408e-11  # m^3 kg^{-1} s^{-2}
+G_cgs = G_SI*1e3  # cm^3 g^{-1} s^{-2}
+S_vol_SI = 4./3.*np.pi*S_radius_SI**3  # m^3
+S_vol_cgs = 4./3.*np.pi*S_radius_cgs**3  # cm^3
+S_den_SI = S_GM_SI/G_SI/S_vol_SI  # kg/m^3
+S_den_cgs = S_GM_cgs/G_cgs/S_vol_cgs  # g/cm^3
+S_Teff = 5772.0  # K
+# Earth
+E_GM_SI = 3.986004e14  # m^3 s^{-2}
+E_radius_e_SI = 6.3781e6         # ecuatorial radius [m]
+E_radius_p_SI = 6.3568e6         # polar radius [m]
+# Jupiter
+J_GM_SI = 1.2668653e17  # m^3 s^{-1}
+J_radius_e_SI = 7.1492e7         # ecuatorial radius [m]
+J_radius_p_SI = 6.6854e7         # polar radius [m]
+# Other constants
+AU_SI = 1.4960e11  # m
+# from https://www.cfa.harvard.edu/~dfabricant/huchra/ay145/constants.html
+m_hyd = 1.673534e-24  # g (hydrogen mass, cgs)
+k_btz = 1.380658e-16  # erg/K (Boltzmann constant, cgs, 1 erg = g cm^2 / s^2)
 ```
 
-We recommend the user do not change the constants.
+**We recommend the user do not change the constants**.
 
 #### STELLAR PARAMETERS
 
 ```py
-mstar_mean = 1.0
-rstar_mean = 1.0
-tstar_mean = S_Teff
+# Default stellar parameters
+#Stellar mass mean and std
+mstar_mean = 1.0 
 mstar_sigma = 1.e-1
+#Stellar radius mean and std
+rstar_mean = 1.0
 rstar_sigma = 1.e-1
+#Stellar temperature mean and std
+tstar_mean = S_Teff
 tstar_sigma = 100.
+#Stellar vsin i, this is useful to estimate the expected Rossiter-McLauglin amplitude of a transiting planet
+vsini_mean = 2.0
+vsini_sigma = 0.1
+# J magnitude of the star, This is useful to estimate the Transmission Spectroscopy Metric (TSM, https://iopscience.iop.org/article/10.1088/1538-3873/aadf6f)
+mag_j = 5.
 ```
 
-The default stellar parameters in `pyaneti` are Sun's parameter. Typically, these variables have to be modified for each system.
+The default stellar parameters in `pyaneti` are Sun's parameter. Typically, **these variables have to be modified for each system**.
 
 
 #### MCMC CONTROLS
@@ -93,11 +105,9 @@ is_log_P    = False
 is_ew       = False
 #If True, the code sample for impact parameter insted of inclination
 is_b_factor = True
-#If True, the code sample for the stellar density to the 1/3 power (rho^{1/3})
-#instead of scaled semi major axis
-#for multiplanet fits, it fits, the scaled semi-major axis of all fitted planets
-#are calculated from the fitted rho^{1/3}
-is_den_a    = False
+#If True, the code sample for the stellar density (rho_*) instead of scaled semi major axis
+#for multiplanet models, the scaled semi-major axis of all fitted planets are calculated from the fitted rho_*
+sample_stellar_density = False # is_den_a is depreciated, but the code still works with is_den_a = True
 #If True, the code sample for log10(k) instead of K
 is_log_k    = False
 ```
@@ -107,7 +117,10 @@ Check the [parametrizations](https://github.com/oscaribv/pyaneti/wiki/Parametriz
 #### KIND OF PRIORS 
 
 ```py
-#flags to control paramter priors
+#Prior section
+# f -> fixed value
+# u -> Uniform priors
+# g -> Gaussian priors
 #For multiplanet fits, this variable has to have N elemens are N planets we are fitting
 fit_t0  = ['f']
 fit_P   = ['f']
@@ -118,8 +131,10 @@ fit_a   = ['f']
 fit_rp  = ['f']
 fit_k   = ['f']
 fit_v0  = ['f']
-fit_q1  = 'f'
-fit_q2  = 'f'
+
+#For multi-band fit we need to provide a prior type per band
+fit_q1  = ['f']
+fit_q2  = ['f']
 
 #if is_ew = True
 fit_ew1 = ['f']
@@ -137,6 +152,10 @@ The examples on how to use these flags for multi-planet systems are shown in the
 #### Prior rages
 
 ```py
+#Prior ranges for a parameter A
+#if 'f' is selected for the parameter A, A is fixed to the one given by min_A
+#if 'u' is selected for the parameter A, sets uniform priors between min_A and max_A
+#if 'g' is selected for the parameter A, sets gaussian priors with mean min_A and standard deviation max_A
 #For multiplanet fits, this variable has to have N elemens are N planets we are fitting
 min_t0  = [0.0]  #days
 max_t0  = [1e6]  #days
@@ -159,10 +178,10 @@ min_a   = [1.5]  # a/R* unitless
 max_a   = [1.e3] # a/R* unitless
 min_rp  = [0.0]  # Rp/R* unitless
 max_rp  = [1.0]  # Rp/R* unitless
-min_q1  = 0.0    # unitless
-max_q1  = 1.0    # unitless
-min_q2  = 0.0    # unitless
-max_q2  = 1.0    # unitless
+min_q1  = [0.0]    # unitless
+max_q1  = [1.0]    # unitless
+min_q2  = [0.0]    # unitless
+max_q2  = [1.0]    # unitless
 #rv fit
 min_k   = [0.0]  # km/s
 max_k   = [1.0]  # km/s
@@ -185,7 +204,7 @@ lc_data = 'free'
 #'tess_sc',   with default n_cad = 1 and t_cad = 2.0 minutes
 
 #If True, it will set a Gaussian prior for the scaled semi-major axis based
-#on the input stellar paramters
+#on the input stellar parameters
 #BE AWARE THAT YOU HAVE TO BE CONFIDENT ABOUT YOUR STELLAR PARAMETERS TO USE IT!
 #For multi-planet fits, a_from_kepler has to be N elements are planets are in the fit
 a_from_kepler = [False]
@@ -227,148 +246,159 @@ jrvvec = []
 #### GENERAL PLOT CONTROLS
 
 ```py
-#If True it creates a posterior distribution plot
+# ----------------------------------------------------------------
+#                     PLOT CONTROLS
+# ----------------------------------------------------------------
+
+# If True it creates a posterior distribution plot
 is_plot_posterior = True
-#If True, it plots the prior disribution over the posterior distribution if is_plot_posterio == True
+# If True, it plots the prior disribution over the posterior distribution if is_plot_posterio == True
 is_plot_prior = True
-#how many colums do we want in the posterior plot?
+# how many colums do we want in the posterior plot?
 n_columns_posterior = 3
-#If True it creates a correlation plot
-is_plot_correlations = True
-#If True it creates a iterations vs chains plot
+# If True it creates a correlation plot
+is_plot_correlations = False
+# If True it creates a iterations vs chains plot
 is_plot_chains = True
-#If True it creates a corner plot and the posterior and correlation plots are not created
+# If True it creates a corner plot and the posterior and correlation plots are not created
 is_corner_plot = False
-#We can select which parameters we want to plot in the correlation and posterior plots
+# We can select which parameters we want to plot in the correlation and posterior plots
+# OSCAR: more description on how to use it is needed
 plot_parameters = []
-#If True, it will create the plots using seaborn library
+# If True, it will create the plots using seaborn library
 is_seaborn_plot = False
-#Default color palette for seaborn plots
-#More details about palettes at https://seaborn.pydata.org/tutorial/color_palettes.html
+# Default color palette for seaborn plots
+# More details about palettes at https://seaborn.pydata.org/tutorial/color_palettes.html
 seaborn_palette = 'deep'
-#Figure size default, python takes inches by default
-figure_size_x = 23./2.56 #23cm
+# Do we want rasterized pdf plots
+is_rasterized = True
+#Do we want to plot the correlations using a seaborn kernel?
+plot_kde_correlations = False
+
+# Figure size default, python takes inches by default
+figure_size_x = 23./2.56  # 23cm
 figure_size_y = 23./2.56/1.618
-#Font size label for the plots
+# Font size label for the plots
 font_size_label = 18
 ```
 
 #### TRANSIT PLOT CONTROLS
 
 ```py
-#If True, it plots each individual transit with the fit model
-#For multiplanet fits, this variable has to have N elemens are N planets we are fitting
+# If True, it plots each individual transit with the fit model
+# For multiplanet fits, this variable has to have N elemens are N planets we are fitting
 is_plot_all_tr = [False]
-#If True it plots percentiles in the phase pholded Transit plot
+# If True it plots percentiles in the phase pholded Transit plot
 is_special_plot_tr = False
-#If True, it overplots an unbinned model in the light curve model
+# If True, it overplots an unbinned model in the light curve model
 plot_unbinned_model = False
-#If True, the transit plot will have each data point with an error bar
-#If False, all points will be filled circles with the error bar size showed in the down right corner
+# If True, it overplots an unbinned model in the light curve model
+plot_binned_data = True
+# If True, the transit plot will have each data point with an error bar
+# If False, all points will be filled circles with the error bar size showed in the down right corner
 plot_tr_errorbars = False
-#If True, the stardard deviation of the residuals is shown in the transit plot
+# If True, the stardard deviation of the residuals is shown in the transit plot
 is_plot_std_tr = False
-#If is_jitter_tr = True, the error bar size will be changed in the plot accordingly
+
+# If is_jitter_tr = True, the error bar size will be changed in the plot accordingly
 resize_tr = True
-#We can select the window size for the transit plot, it has to be given in units of days
-#For multiplanet fits, this variable has to have N elemens are N planets we are fitting
-span_tr  = [0.0]
-#if True, we can select the window size for the tr plot given y_lim_min and y_lim_max
+# We can select the window size for the transit plot, it has to be given in units of days
+# For multiplanet fits, this variable has to have N elemens are N planets we are fitting
+span_tr = [0.0]
+# if True, we can select the window size for the tr plot given y_lim_min and y_lim_max
 select_y_tr = False
-#if select_y_tr = True, is the maximum limit for the tr plot
+# if select_y_tr = True, is the maximum limit for the tr plot
 y_lim_max = 1.05
-#if select_y_tr = True, is the minimum limit for the tr plot
+# if select_y_tr = True, is the minimum limit for the tr plot
 y_lim_min = 0.95
-#When creating timeseries plot of light curve data, the code performs a sigma clipping
-#algorithm to remove outliers, default sigma is 10, but it can be changed
+# When creating timeseries plot of light curve data, the code performs a sigma clipping
+# algorithm to remove outliers, default sigma is 10, but it can be changed
 sigma_clean = 10
-#Label to appear in the timeseries plot of the light curve
+# Label to appear in the timeseries plot of the light curve
 tr_xlabel = "BJD - 2450000 (days)"
-#Color of light curve data points
-tr_colors = 'r'
+
+tr_colors = ['#006341','#CE1126', 'b', 'k', 'y', '#ffbf00', '#ff1493']
 ```
 
 #### RV PLOT CONTROLS
 
 ```py
-#If True it plots percentiles in the phase pholded RV plot
-is_special_plot_rv = False
+#RVlabels and residuals
+rv_labels = ['RV (m/s)']
+rv_res = ['Residuals (m/s)']
 
-#If is_jitter_rv = True, the error bar size will be changed in the plot accordingly
-#The jitter term is displayed as a gray extension to the nominal error bars
+# If is_jitter_rv = True, the error bar size will be changed in the plot accordingly
+# The jitter term is displayed as a gray extension to the nominal error bars
 resize_rv = True
 
-#if True, we can select the window size for the tr plot given rv_lim_min and rv_lim_max
+# if True, we can select the window size for the tr plot given rv_lim_min and rv_lim_max
 select_y_rv = False
-#if select_y_rv True, is the maximum limit for the rv plot
-rv_lim_max = -100. #m/s
-#if select_y_rv True, is the minimum limit for the rv plot
-rv_lim_min =  100. #m/s
-#Label to appear in the RV timeseries plot
+# Label to appear in the RV timeseries plot
 rv_xlabel = "BJD - 2450000 (days)"
-#if True, the RV plots contain a legend indicating the color and symbol of each instrument
+# if True, the RV plots contain a legend indicating the color and symbol of each instrument
 is_rv_legend = True
-#Default markers for the different instruments of the RV plots
-mark = ['o', 'D', 's', 'p', 'h', '8', '^', '<', '*', 'v','>','.', 'H', 'd','+']
-#Default colors for the different instruments of the RV plots
-rv_colors = ['b','r','g','y','m','c']
+# Default markers for the different instruments of the RV plots
+mark = ['o', 'D', 's', 'p', 'h', '8', '^',
+        '<', '*', 'v', '>', '.', 'H', 'd', '+']
+# Default colors for the different instruments of the RV plots
+rv_colors = ['#00c400','#CE1126', 'b', 'y', 'k', '#ffbf00', '#ff1493']
 
-#marker size for the data points of the RV plot
-rv_markersize  = 8
-#Type of marker in the RV plot
+# marker size for the data points of the RV plot
+rv_markersize = 8
+# Type of marker in the RV plot
 rv_fillstyle = 'full'
+
+#Control if we want to plot the standard deviation of the models in the phase_folded_plot
+#Default is false
+plot_rv_std = False
 ```
 
 #### OTHER CONTROLS
 
 ```py
-#unit_mass controls the units in which the planet parameters are displayed
-#'solar' prints it in solar units
-#'earth' prints it in Earth units
-#'jupiter' prints it in Jupiter units
+# unit_mass controls the units in which the planet parameters are displayed
+# 'solar' prints it in solar units
+# 'earth' prints it in Earth units
+# 'jupiter' prints it in Jupiter units
 unit_mass = 'solar'
 
-#if True, it will print the mode and 99% limits of the credible interval distribution
+# if True, it will print the mode and 99% limits of the credible interval distribution
 is_print_mode = False
 
-#If True it scales the error bars for the case when chi^2/dof < 1
+# If True it scales the error bars for the case when chi^2/dof < 1
 scale_error_bars = False
 
-#If True, it will check for clustering chains in order to remove lost chain in
-#local minima
+# If True, it will check for clustering chains in order to remove lost chain in
+# local minima
 is_clustering = True
-#The clustering_delta parameter checks for a threshold from the median value of the chains
-#all chains with chi2/dof above median + 3*clustering_delta are rejected
-#BE WARE THAT a small value may reject converged chains in the local minima
-clustering_delta = 0.5
 
-#If True, the code creates authomatic priors for the RV offests
-#And also checks for maximum values for Rp/R*
-#BE AWARE THAT If False, the code may not work!
+# If True, the code creates authomatic priors for the RV offests
+# And also checks for maximum values for Rp/R*
+# BE AWARE THAT If False, the code may not work!
 is_smart_priors = True
 
-#If True, it creates a LaTeX file with all fitted and derived parameters
+# If True, it creates a LaTeX file with all fitted and derived parameters
 latex_values = True
 
-#Default output directory is outpy, this can be changed with outdir variable
+# Default output directory is outpy, this can be changed with outdir variable
 outdir = 'outpy/'
 
-#For a joint fit, in the case in which RV and Light curve data have not the same
-#units of time, the variable textra adds a constant time to the light curve time
-#series in order to match both time sets.
-#Example:
-#if RV data is given in BJD - 2,450,000 and
-#light curve data is given in BJD - 2,454,833
-#textra = 4833 will add 4833. days to the light curve time series in such a way that
-#both data sets will be now in BJD - 2,450,000
+# For a joint fit, in the case in which RV and Light curve data have not the same
+# units of time, the variable textra adds a constant time to the light curve time
+# series in order to match both time sets.
+# Example:
+# if RV data is given in BJD - 2,450,000 and
+# light curve data is given in BJD - 2,454,833
+# textra = 4833 will add 4833. days to the light curve time series in such a way that
+# both data sets will be now in BJD - 2,450,000
 textra = 0.0
 
-#The default planet labels
-#If you need to add more labels, you have made a great discovery! ;-)
-plabels = ['b','c','d','e','f','g','h','i','k','l']
+# The default planet labels
+# If you need to add more labels, you have made a great discovery! ;-)
+plabels = ['b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'k', 'l']
 
-#Select how the values are taken to create plots
-#'median' -> it uses the median
-#'mode' -> it uses the mode
+# Select how the values are taken to create plots
+# 'median' -> it uses the median
+# 'mode' -> it uses the mode
 get_value = 'median'
 ```
