@@ -43,7 +43,7 @@ __You know pyaneti has compiled if there is a *.so file created in your main pya
  
 If you have problems compiling the code, check [this](https://github.com/oscaribv/pyaneti/wiki/compilation_problems).
 
-Now you are ready to run the code for the first time! Just type
+Now you are ready to run the code for the first time, just type
 
 
 ```
@@ -221,9 +221,9 @@ Creating  outpy/test_out/test_rv_all.pdf
 Creating  outpy/test_out/testb_rv.pdf
 
 ```
-If you see this output it means that pyaneti ended succesfully!
+If you see this output it means that pyaneti ended succesfully.
 
-Now let us check the plots.
+Now let us check the plots (I use `evince` but you can use your favourite pdf reader)
 
 ```
 evince outpy/test_out/testb_tr.pdf outpy/test_out/testb_rv.pdf
@@ -246,7 +246,7 @@ Look at those well-known parameters:
 * Density of ~5.5 g/cm^2,
 * Gravity of ~10 m/s^2.
 
-Of course, you would need a spectrograph with a precision of a few cm/s and also a very nice photometer.
+Of course, you would need a spectrograph with a precision of a few cm/s and also a very nice photometer, and an excellent way to remove stellar intrinsic signals in your data, but that is another story.
 
 > If you are at this point, you learned two things. First, with good data you can obtain really nice planet parameters and second, you learned how to run pyaneti.
 
