@@ -1,8 +1,12 @@
 # Dealing with compilation problems
 
-One of the best qualities of _pyaneti_ is that part of it is written in _FORTRAN_, and this speed ups the execution time. Unfortunately, this also means that we need to compile the code in order to run it. Sometimes the compilation may fail due to different problems that vary from computer to computer. Here I describe some typical problems that I have seen, and how to solve them.
+One of the best qualities of _pyaneti_ is that part of it is written in _FORTRAN_, and this speed up the execution time. Unfortunately, this also means that we need to compile the code in order to run it. Sometimes the compilation may fail due to different problems that vary from computer to computer. Here I describe some typical problems that I have seen, and how to solve them.
 
-## Problem: The code does not compile
+## Problem: The code does not compile with my ``anaconda`` environment
+
+It has been reported by several users that the code is not compiling when they are using a Python environment such as ``anaconda``. It looks like the problem is caused by bad communication between the environment and the ``FORTRAN`` compiler. There has not been a reported solution on how to deal with this problem. But a way to solve this is to compile the code outside the environment. `pyaneti` depends only on numpy, matplotlib, and seaborn, therefore it should not create problems in your local ``Python`` installation. Some users have been able to compile to code following this recommendation. 
+
+## Problem: The code does not compile with my local ``Python`` installation
 
 __You know pyaneti has compiled if there is a *.so file created in your main pyaneti directory (example pyaneti.cpython-36m-x86_64-linux-gnu.so or pyaneti.so)__
 
@@ -21,6 +25,7 @@ FP=f2py3.6
 and try to compile the code again.
 
 If you have indicated the correct version of f2py in the _makefile_, and the code still does not compile, try to update your _numpy_ version. Sometimes the old version of _numpy_ is not compatible with the newest libraries in your machine.
+
 
 ## Problem: The code compiles, but it does not run
 
