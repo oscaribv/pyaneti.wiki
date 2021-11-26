@@ -250,44 +250,4 @@ Of course, you would need a spectrograph with a precision of a few cm/s and also
 
 > If you are at this point, you learned two things. First, with good data you can obtain really nice planet parameters and second, you learned how to run pyaneti.
 
-## Play with _test_ - Joint radial velocity and transit light curve fitting.
-
-* There is a directory called _inpy_, inside this folder, you will find a second directory called _test_.
-
-* This directory contains the input and data files to perform the test fit.
-
-* You can create an input director inside _inpy_ for each of your systems!
-
-* We encourage you to start to play with the code.
-
-Create your own test directory and copy all the files from _inpy/test_ folder.
-
-```
-mkdir inpy/my_test
-cp inpy/test/* inpy/my_test
-```
-
-Now you are ready to run _my_test_
-
-```
-./pyaneti.py my_test
-```
-
-You will see an output similar to that of the _test_ case.
-Now the output files are inside _outpy/my_test_out_. You will notice that inside this
-directory you will find an extra file with the posterior distribution and correlation plots of the fitted parameters.
-
-Now open the file _inpy/my_test/input_fit.py_ and start to play with it. The file is commented.
-Let us change the priors for some parameters. Uncomment lines 56, 91 and 92
-to fit for the scaled semi-major axis and impact factor. Save the changes and
-re-run the code.
-
-```
-./pyaneti.py my_test
-```
-
-Now you can see that the fitted parameters are different in comparison with
-the values are given by _test_.
-
-If you have some RV and/or transit data you only have to put the name
-of your data files, change the prior ranges, and start to fit your data!
+## Now you are ready to model your own planets. Check the rest of this tutorial to learn how you can get the best from pyaneti.
