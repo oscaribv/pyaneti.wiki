@@ -31,7 +31,7 @@ ls
   LICENSE  src inpy  makefile  pyaneti.py  README.md
 ```
 
-Now compile the code typing ``make``
+Now compile the code typing ``make`` (you can also compile the code in parallel following [these steps](https://github.com/oscaribv/pyaneti/wiki/Parallel-run))
 
 ```
 make
