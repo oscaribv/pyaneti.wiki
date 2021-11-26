@@ -122,32 +122,32 @@ Check the [parametrizations](https://github.com/oscaribv/pyaneti/wiki/Parametriz
 # u -> Uniform priors
 # g -> Gaussian priors
 #For multiplanet fits, this variable has to have N elemens are N planets we are fitting
-fit_t0  = ['f']
-fit_P   = ['f']
-fit_e   = ['f']
-fit_w   = ['f']
-fit_i   = ['f']
-fit_a   = ['f']
-fit_rp  = ['f']
-fit_k   = ['f']
-fit_v0  = ['f']
+fit_t0  = ['f']  #Time of minimum conjunction, that corresponds to mid-transit time for transiting planets
+fit_P   = ['f']  #Orbital period
+fit_e   = ['f']  #Orbital eccentricity
+fit_w   = ['f']  #angle of periastron of the stellar orbit
+fit_i   = ['f']  #Orbital inclination respect to sky plane
+fit_a   = ['f']  #Scaled semi-major axis (a/R*)
+fit_rp  = ['f']  #Scaled planet radius (Rp/R*)
+fit_k   = ['f']  #Doppler semi-amplitude
+fit_v0  = ['f']  #Systematic offset for the RV instruments
 
 #For multi-band fit we need to provide a prior type per band
-fit_q1  = ['f']
-fit_q2  = ['f']
+fit_q1  = ['f'] #Limb darkening parameter q1 following Kipping (2013)
+fit_q2  = ['f'] #Limb darkening parameter q2 following Kipping (2013)
 
 #if is_ew = True
-fit_ew1 = ['f']
-fit_ew2 = ['f']
+fit_ew1 = ['f']  #polar sqrt(e) sin w parameterization of e and w
+fit_ew2 = ['f']  #polar sqrt(e) cos w parameterization of e and w
 
 #if is_b_factor = True
-fit_b   = ['f']
+fit_b   = ['f']  #Impact parameter
 
-is_linear_trend = 'f'
-is_quadratic_trend = 'f'
+is_linear_trend = 'f'  #Linear trend to add to the RV time-series
+is_quadratic_trend = 'f' #Quadratic trend to add to the RV time-series
 ```
 
-The examples on how to use these flags for multi-planet systems are shown in the panel to the right.
+The examples of how to use these flags for multi-planet systems are shown in the panel to the right.
 
 #### Prior rages
 
@@ -187,27 +187,16 @@ min_k   = [0.0]  # km/s
 max_k   = [1.0]  # km/s
 ```
 
-The examples on how to use these flags for multi-planet systems are shown in the panel to the right.
+The examples of how to use these flags for multi-planet systems are shown in the panel to the right.
 
 #### TRANSIT FIT
 
 ```py
-#Number of points to be used to integrate the data
-n_cad = 1
-#time of integrations in days
-t_cad = 30. / 60. / 24.
-#Default lc_data is free, this means no re-binning of light curve model
-lc_data = 'free'
-#other options are:
-#'kepler_lc', with default n_cad = 10 and t_cad = 30 minutes
-#'kepler_sc', with default n_cad = 1 and t_cad = 1.5 minutes
-#'tess_sc',   with default n_cad = 1 and t_cad = 2.0 minutes
+#Number of points to be used to integrate the photometric data (list that contains one element per modelled band)
+n_cad = [1]
+#time of integrations in days  (list that contains one element per modelled band)
+t_cad = [30. / 60. / 24.]
 
-#If True, it will set a Gaussian prior for the scaled semi-major axis based
-#on the input stellar parameters
-#BE AWARE THAT YOU HAVE TO BE CONFIDENT ABOUT YOUR STELLAR PARAMETERS TO USE IT!
-#For multi-planet fits, a_from_kepler has to be N elements are planets are in the fit
-a_from_kepler = [False]
 
 #Default input columns for light curve file
 #first column -> time
