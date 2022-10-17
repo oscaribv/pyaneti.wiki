@@ -1,6 +1,6 @@
-# Use pyaneti in a virtual machine
+# Use `pyaneti` in a virtual machine
 
-You also have the option to use pyaneti via a virtual machine. You can find here a tutorial to use the [virtual machine with pyaneti](https://www.dropbox.com/s/ml87b4iq5nyvg5a/pyaneti_virtual.ova?dl=0) using [VirtualBox](https://www.virtualbox.org/).
+You also have the option to use `pyaneti` via a virtual machine. You can find here a tutorial to use the [virtual machine with pyaneti](https://www.dropbox.com/s/ml87b4iq5nyvg5a/pyaneti_virtual.ova?dl=0) using [VirtualBox](https://www.virtualbox.org/).
 
 ### Download VirtualBox
 
@@ -8,7 +8,7 @@ The first step is downloading [VirtualBox](https://www.virtualbox.org/). The ins
 
 ### Download the pyaneti_virtual.ova file
 
-The next step is to download the file containing the virtual machine containing pyaneti. You can do it following this [link](https://www.dropbox.com/s/ml87b4iq5nyvg5a/pyaneti_virtual.ova?dl=0). Be aware that the file is 3.6 GB so the download can take some time. 
+The next step is to download the file containing the virtual machine containing `pyaneti`. You can do it following this [link](https://www.dropbox.com/s/ml87b4iq5nyvg5a/pyaneti_virtual.ova?dl=0). Be aware that the file is 3.6 GB so the download can take some time. 
 
 ### Use pyaneti in the virtual machine
 
@@ -48,16 +48,16 @@ The next step is to download the file containing the virtual machine containing 
   <img width = "500" src="https://github.com/oscaribv/oscaribv.github.io/blob/master/images/virtual_pyaneti/vp6.png"/>
 </p>
 
-* Now you have a terminal environment where you can use pyaneti. The code is already installed and compiled, so you just need to move the pyaneti directory by typing 'cd pyaneti/'
+* Now you have a terminal environment where you can use `pyaneti`. The code is already installed and compiled, so you just need to move the pyaneti directory by typing `cd pyaneti/`
 
 <p align="center">
   <img width = "500" src="https://github.com/oscaribv/oscaribv.github.io/blob/master/images/virtual_pyaneti/vp7.png"/>
 </p>
 
-* You are ready to run pyaneti! you can run the pyaneti test to be sure that the code is running, type './pyaneti.py test', and you should see pyaneti working
+* You are ready to run pyaneti! you can run the pyaneti test to be sure that the code is running, type `./pyaneti.py test`, and you should see pyaneti working
 
 <p align="center">
   <img width = "500" src="https://github.com/oscaribv/oscaribv.github.io/blob/master/images/virtual_pyaneti/vp8.png"/>
 </p>
 
-From now on, you can follow the rest of the [wiki](https://github.com/oscaribv/pyaneti/wiki) to use pyaneti in this virtual environment.
+From now on, you can follow the rest of the [wiki](https://github.com/oscaribv/pyaneti/wiki) to use `pyaneti` in this virtual environment.
