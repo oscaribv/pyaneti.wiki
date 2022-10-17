@@ -2,6 +2,8 @@
 
 One of the best qualities of _pyaneti_ is that part of it is written in _FORTRAN_, and this speed up the execution time. Unfortunately, this also means that we need to compile the code in order to run it. Sometimes the compilation may fail due to different problems that vary from computer to computer. Here I describe some typical problems that I have seen, and how to solve them.
 
+**Note** that you can also use **[pyaneti in a virtual machine](https://github.com/oscaribv/pyaneti/wiki/pyaneti_virtual)**, this solution does not require you to compile the code and you can use pyaneti out of the box.
+
 ## Problem: The code does not compile with my ``anaconda`` environment
 
 It has been reported by several users that the code is not compiling when they are using a Python environment such as ``anaconda``. It looks like the problem is caused by bad communication between the environment and the ``FORTRAN`` compiler. There has not been a reported solution on how to deal with this problem. But a way to solve this is to compile the code outside the environment. `pyaneti` depends only on numpy, matplotlib, and seaborn, therefore it should not create problems in your local ``Python`` installation. Some users have been able to compile to code following this recommendation. 
