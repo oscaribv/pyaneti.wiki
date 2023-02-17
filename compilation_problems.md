@@ -65,7 +65,7 @@ If we use f2py3.6 to compile the code, we can run the code by running
 python3.6 pyaneti.py test
 ``` 
 
-## Problem: Rhank mismatch error
+## Problem: Rank mismatch error
 
 Some users have reported that the newer versions of the `GCC` compilers generate a mismatch error that before was flagged as a warning. This can be solved by modifying the 
 
