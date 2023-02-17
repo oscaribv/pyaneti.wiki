@@ -1,8 +1,28 @@
 # Dealing with compilation problems
 
-One of the best qualities of _pyaneti_ is that part of it is written in _FORTRAN_, and this speed up the execution time. Unfortunately, this also means that we need to compile the code in order to run it. Sometimes the compilation may fail due to different problems that vary from computer to computer. Here I describe some typical problems that I have seen, and how to solve them.
+One of the best qualities of `pyaneti` is that part of it is written in `FORTRAN`, and this speed up the execution time. Unfortunately, this also means that we need to compile the code in order to run it. Sometimes the compilation may fail due to different problems that vary from computer to computer. Here I describe some typical problems that I have seen, and how to solve them.
 
 **Note** that you can also use **[pyaneti in a virtual machine](https://github.com/oscaribv/pyaneti/wiki/pyaneti_virtual)**, this solution does not require you to compile the code and you can use pyaneti out of the box.
+
+## Problem: I have no idea what is wrong with the compilation
+
+The compilation problems can vary from machine to machine, so the first thing to try is to tell the compiler to indicate to us what is going wrong with the compilation. To do so, we need to remove the `--quiet` flag in the `makefile`. 
+
+First, open the `makefile` that is inside the main `pyaneti` directory. You should see the lines
+
+```
+FLAGS_OMP= -c -m --quiet --f90flags='-fopenmp'
+FLAGS = -c -m --quiet
+```
+
+you have to remove the `--quiet` flag, and the lines should look like
+
+```
+FLAGS_OMP= -c -m --f90flags='-fopenmp'
+FLAGS = -c -m
+```
+
+Now, save the file and try to compile the code again. This will not solve the problem, but it will make it easier to identify the problem. Now you can try one of the solutions that we propose below.
 
 ## Problem: The code does not compile with my ``anaconda`` environment
 
@@ -37,7 +57,7 @@ If you compiled the code, you should have a *.so file in your main _pyaneti_ dir
 ./pyaneti.py test
 ``` 
 
-However, this may fail if the _F2PY_ version used in the _makefile_ does not correspond to the default PYTHON version in your machine. This is solved easily by placing the PYTHON version that we use to compiled the code before the _pyaneti_ call. Example
+However, this may fail if the _F2PY_ version used in the _makefile_ does not correspond to the default PYTHON version in your machine. This is solved easily by placing the PYTHON version that we use to compile the code before the _pyaneti_ call. Example
 
 If we use f2py3.6 to compile the code, we can run the code by running
 
@@ -45,6 +65,24 @@ If we use f2py3.6 to compile the code, we can run the code by running
 python3.6 pyaneti.py test
 ``` 
 
+## Problem: Rhank mismatch error
+
+Some users have reported that the newer versions of the `GCC` compilers generate a mismatch error that before was flagged as a warning. This can be solved by modifying the 
+
+```
+FLAGS_OMP= -c -m --quiet --f90flags='-fopenmp'
+FLAGS = -c -m --quiet
+```
+
+lines in the `makefile`. You have to modify them by adding the `-fallow-argument-mismatch` flag
+ 
+```
+FLAGS_OMP= -c -m --quiet --f90flags='-fallow-argument-mismatch -fopenmp' 
+FLAGS = -c -m --quiet --f90flags='-fallow-argument-mismatch'
+```
+
+save the `makefile` and compile the code again.
+
 ## Other problems
 
-If you find further problems and solutions, feel free to let me know and I can add them here.
+If you find any more problems and solutions, feel free to let me know and I can add them here.
