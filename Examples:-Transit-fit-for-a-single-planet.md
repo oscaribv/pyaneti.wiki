@@ -161,15 +161,11 @@ nchains = 100
 #method to use 'mcmc' sample the posteriors, 'plot' creates the plots using posteriors from a previous run
 method = 'mcmc'
 
-#lc_data (light curve data) by default is free, so you can define your integration options 
-lc_data = 'free'
 #In order to re-sample the model, we just need to specify the cadence time (t_cad) in units of days and the number
 #of steps for the integration (n_cad), default values are t_cad = 2./60./24. (2 min) and n_cad = 1 (i.e., no resampling)
 #For K2 long cadence (30 min) data we will integrate the model for 30min with 10 steps 
 n_cad = 10
 t_cad = 30./60./24.
-#Pyaneti already has a flag to indicate the best values to integrate a model fitting K2 data, you can un-coment the next line to see it work
-#lc_data = 'kepler_lc'
 
 #We want the planet values in Earth units
 unit_mass = 'earth'
