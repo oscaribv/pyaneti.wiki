@@ -157,15 +157,6 @@ The pyaneti execution will start and it should take some minutes in your laptop 
 
 How do your fitted parameters compare with the values reported in [Niraula et al., 2017](http://iopscience.iop.org/article/10.3847/1538-3881/aa957c/meta)?
 
-A nice thing about multi-planet transiting systems are simultaneous transits. There are plenty of multi-transit events in GJ9827's light curve, let us give a look to a really nice example of it. 
-Your run should have created the file `outpy/gj9827_out/gj9827c_transit11.pdf`, if you have it, open it and you should look something like this
-
-<center>
-<img src="https://github.com/oscaribv/oscaribv.github.io/blob/master/images/pyaneti/gj9827c_transit11.png" alt="gj9827d" width="500"/>
-</center>
-
-Here we can see how `pyaneti` created the plot for the 11th transit of GJ9827c, but at this time planet GJ9827d is also transiting and it appears in the plot. You can check all the other transit plots created for planet GJ9827c and search for more multi-transit events.
-
 ## Your own fit
 
 You can use the same input file presented in this example to fit your own data for all the planets that you want. You just have to be sure that you are indicating to the code the number of planets to fit.
