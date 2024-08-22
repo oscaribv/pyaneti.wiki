@@ -12,7 +12,7 @@ mkdir inpy/gj9827
 
 Now it is time to fill `gj9827` directory with data and an input file. We will use the data used in [Niraula et al., 2017](https://iopscience.iop.org/article/10.3847/1538-3881/aa957c/meta). For details on how this data was obtained, we refer to that paper. You can download such data in this [link](https://raw.githubusercontent.com/oscaribv/oscaribv.github.io/master/datasets/GJ9827_lc.dat).
 
-Note how you have to create light curve data files for `pyaneti`. The first column corresponds to time (in days), the second column to the flux (the flux has to be normalized to 1), and the third column to the error of each measurement. A light curve file should look like this:
+Note how you must create light curve data files for `pyaneti`. The first column corresponds to time (in days), the second column to the flux (the flux has to be normalized to 1), and the third column to the error of each measurement. A light curve file should look like this:
 
 ```
 #---------------- --------     ------
@@ -47,15 +47,12 @@ nchains = 100
 method = 'mcmc'
 #method = 'plot'
 
-#lc_data (light curve data) by default is free, so you can define your integration options 
-lc_data = 'free'
 #In order to re-sample the model, we just need to specify the cadence time (t_cad) in units of days and the number
 #of steps for the integration (n_cad), default values are t_cad = 2./60./24. (2 min) and n_cad = 1 (i.e., no resampling)
 #For K2 long cadence (30 min) data we will integrate the model for 30min with 10 steps 
 n_cad = 10
 t_cad = 30./60./24.
-#Pyaneti already has a flag to indicate the best values to integrate a model fitting K2 data, you can un-coment the next line to see it work
-#lc_data = 'kepler_lc'
+
 
 #We want the planet values in Earth units
 unit_mass = 'earth'
@@ -80,9 +77,6 @@ fit_tr = [True,True,True]
 #Given that now we are fitting 3 planets, we have to say to the code that we are NOT fitting RV data in this case, so we have to specify "False" for each planet
 fit_rv = [False,False,False] 
 
-#We want to see how each transit looks like for planet c, this is done by adding the next line
-is_plot_all_tr = [False,True,False]
-#Note how we only use True for the second element (corresponding to planet c)
 
 #Specify which kind of priors we want 
 #For a transit fit of a single planet with circular obit
