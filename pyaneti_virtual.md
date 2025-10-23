@@ -1,6 +1,6 @@
 # Use `pyaneti` in a virtual machine
 
-You also have the option to use `pyaneti` via a virtual machine. You can find here a tutorial to use the [virtual machine with pyaneti](https://www.dropbox.com/scl/fi/m8foarpcywv244inv0dzp/pyaneti_virtual.ova?rlkey=nzcx4ybg3x3z7spek6paiyve7&dl=0) using [VirtualBox](https://www.virtualbox.org/).
+You also have the option to use `pyaneti` via a virtual machine. You can find here a tutorial to use the [virtual machine with pyaneti](https://www.dropbox.com/scl/fi/m8foarpcywv244inv0dzp/pyaneti_virtual.ova?rlkey=nzcx4ybg3x3z7spek6paiyve7&st=1lb49t7g&dl=0) using [VirtualBox](https://www.virtualbox.org/).
 
 ### Download VirtualBox
 
@@ -8,7 +8,7 @@ The first step is downloading [VirtualBox](https://www.virtualbox.org/). The ins
 
 ### Download the pyaneti_virtual.ova file
 
-The next step is to download the file containing the virtual machine containing `pyaneti`. You can do it following this [link](https://www.dropbox.com/s/ml87b4iq5nyvg5a/pyaneti_virtual.ova?dl=0). Be aware that the file is 3.6 GB so the download can take some time. 
+The next step is to download the file containing the virtual machine containing `pyaneti`. You can do it following this [link](https://www.dropbox.com/scl/fi/m8foarpcywv244inv0dzp/pyaneti_virtual.ova?rlkey=nzcx4ybg3x3z7spek6paiyve7&st=1lb49t7g&dl=0). Be aware that the file is 3.6 GB so the download can take some time. 
 
 ### Use pyaneti in the virtual machine
 
