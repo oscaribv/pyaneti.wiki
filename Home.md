@@ -1,59 +1,77 @@
-# First steps
+# Installation and Test Run for `pyaneti`
 
-## Dependencies
+We recommend installing `pyaneti` in a dedicated Python virtual environment to isolate dependencies and avoid conflicts. You can create a virtual environment using Python's built-in `venv`, `virtualenvwrapper`, `conda`, or your favourite environment manager.
 
-Before starting to use the code, be sure that you have the following compilers and python libraries in your machine
+You can create an environment using `Python venv` as
 
-* gfortran (or your favorite fortran compiler)
-* OpenMP
-* numpy
-* matplotlib
-* seaborn (optional)
+```
+# Create and activate a virtual environment
+python3 -m venv pyaneti-env
+source pyaneti-env/bin/activate
 
-We tested this code using Linux, including Fedora and Ubuntu. This code has also been being built on MAC computers.
+# Upgrade pip and install build tools
+python -m pip install --upgrade pip wheel meson meson-python ninja
+```
 
-## Test run for pyaneti
+Or using `virtualenvwrapper` (if you have it installed, [check documentation](https://virtualenvwrapper.readthedocs.io/en/latest/#))
 
-Just clone or download pyaneti.
+```
+# Create and activate a virtual environment
+mkvirtualenv pyaneti-env
+workon pyaneti-dev
+
+# Upgrade pip and install build tools
+python -m pip install --upgrade pip wheel meson meson-python ninja
+```
+
+Or using `conda` as
+
+```
+conda create -n pyaneti-env -c conda-forge python gfortran openblas lapack meson meson-python ninja numpy
+conda activate pyaneti-env
+```
+
+## Installation
+
+You can now install `pyaneti` using `pip`. 
+
+Just clone the `pyaneti` repository
 
 ```
 git clone https://github.com/oscaribv/pyaneti
 ```
 
-The advantage about cloning the repository is the possibility to follow the changes to this package easily with git pull (learn more about git
+The advantage of cloning the repository is the possibility to follow the changes to this package easily with git pull (learn more about git
 at [https://git-scm.com/](https://git-scm.com/)).
 
-The next step is to enter the pyaneti folder and see what we can find inside it
+The next step is to enter the `pyaneti` directory
 
 ```
 cd pyaneti
-ls
-  LICENSE  src inpy  makefile  pyaneti.py  README.md
 ```
 
-Now compile the code typing ``make`` (you can also compile the code in parallel following [these steps](https://github.com/oscaribv/pyaneti/wiki/Parallel-run))
+Now install the code as
 
 ```
-make
+pip install .
 ```
 
-If you have all the dependencies installed, the making process should end without error.
+This will start `pyaneti` installation, and all its dependencies.
+You should see something like this if the code is installed successfully
 
-__You know pyaneti has compiled if there is a *.so file created in your main pyaneti directory (example pyaneti.cpython-36m-x86_64-linux-gnu.so or pyaneti.so)__
- 
-If you have problems compiling the code, check [this](https://github.com/oscaribv/pyaneti/wiki/compilation_problems).
+```
+Successfully installed pyaneti-2.1.0
+```
 
-Now you are ready to run the code for the first time, just type
+This setup has been tested on Linux (Fedora, Ubuntu) and macOS. If you experience issues, ensure your system Fortran compiler supports OpenMP and that the Meson build system is installed correctly.
+
+## Test Run
+
+Now you are ready to run the code for the first time. Just type
 
 
 ```
-./pyaneti.py test
-```
-
-or
-
-```
-python pyaneti.py test
+python run_pyaneti.py test
 ```
 
 The program will start. You will see something like:
